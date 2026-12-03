@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Box dan Layout — Catatan Setup</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="jendela">
+    <div class="bar">
+      <div class="ikon">&lt;/&gt;</div>
+      <div class="judul">index.html — Box &amp; Layout</div>
+      <div class="kontrol"><span>&#8211;</span><span>&#9633;</span><span>&#10005;</span></div>
+    </div>
+    <div class="menu"><span>Berkas</span><span>Edit</span><span>Lihat</span><span>Bantuan</span></div>
+
+    <main>
+      <h1>CSS Box Model &amp; Layout</h1>
+      <p class="tag">display: inline-block</p>
+
+      <div class="layout">
+        <section class="panel relative">
+          <span class="badge">position: absolute</span>
+          <h2>Area Konten Utama</h2>
+          <p>Panel ini menerapkan <strong>box-sizing: border-box</strong>, <code>border</code>, <code>padding</code>, <code>margin</code>, dan sudut membulat.</p>
+          <p>Susunan dua kolom dibentuk memakai <code>display: flex</code> dengan jarak antarbagian menggunakan <code>gap</code>.</p>
+        </section>
+
+        <aside class="panel sidebar">
+          <h2>Sidebar</h2>
+          <p>Kolom samping memakai lebar tetap di layar lebar dan otomatis menumpuk saat layar menyempit.</p>
+        </aside>
+      </div>
+
+      <p class="catatan-bawah">Catatan: Lencana di pojok kanan atas memakai <code>position: absolute</code> yang mengacu pada induk ber-<code>position: relative</code>.</p>
+      <button id="tema" type="button">Ganti warna</button>
+    </main>
+
+    <div class="status">
+      <span>Siap</span>
+      <span>Box + Flex + Position</span>
+    </div>
+  </div>
+
+  <script>
+    var warna = ["#0067c0", "#c42b1c", "#107c10", "#8764b8"];
+    var urutan = 0;
+    document.getElementById("tema").addEventListener("click", function () {
+      urutan = (urutan + 1) % warna.length;
+      document.documentElement.style.setProperty("--aksen", warna[urutan]);
+    });
+  </script>
+</body>
+</html>
